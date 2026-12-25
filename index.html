@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsomniacsLeadLab | Global Outsourcing & Lead Generation Lab</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        charcoal: '#0d0f14',
+                        panel: '#12151d',
+                        hotPink: '#e60067',
+                        neonPink: '#ff2a85',
+                        electricBlue: '#00a8e8',
+                        neonCyan: '#00e5ff',
+                        neonPurple: '#9d4edd',
+                        coralEye: '#ff4d4d',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glowing Neon Outlined Pill Buttons (for dark sections) */
+        .btn-neon-pink {
+            border: 1.5px solid #ff2a85;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 42, 133, 0.35), inset 0 0 10px rgba(255, 42, 133, 0.16);
+            transition: all 0.25s ease;
+        }
+        .btn-neon-pink:hover {
+            background-color: rgba(255, 42, 133, 0.2);
+            box-shadow: 0 0 24px rgba(255, 42, 133, 0.75), inset 0 0 14px rgba(255, 42, 133, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-neon-cyan {
+            border: 1.5px solid #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35), inset 0 0 10px rgba(0, 229, 255, 0.16);
+            transition: all 0.25s ease;
+        }
+        .btn-neon-cyan:hover {
+            background-color: rgba(0, 229, 255, 0.2);
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.75), inset 0 0 14px rgba(0, 229, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-neon-purple {
+            border: 1.5px solid #9d4edd;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(157, 78, 221, 0.35), inset 0 0 10px rgba(157, 78, 221, 0.16);
+            transition: all 0.25s ease;
+        }
+        .btn-neon-purple:hover {
+            background-color: rgba(157, 78, 221, 0.2);
+            box-shadow: 0 0 24px rgba(157, 78, 221, 0.75), inset 0 0 14px rgba(157, 78, 221, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* Dark Section Card Hover Glows */
+        .card-pink:hover { border-color: #ff2a85; box-shadow: 0 0 26px rgba(255, 42, 133, 0.24); }
+        .card-cyan:hover { border-color: #00e5ff; box-shadow: 0 0 26px rgba(0, 229, 255, 0.24); }
+        .card-purple:hover { border-color: #9d4edd; box-shadow: 0 0 26px rgba(157, 78, 221, 0.24); }
+
+        /* Newsletter Gradient */
+        .newsletter-gradient {
+            background: linear-gradient(90deg, #00a8e8 0%, #6d28d9 50%, #e60067 100%);
+        }
+
+        /* Bold "7" Blue-to-Magenta Gradient Banner */
+        .seven-gradient {
+            background: linear-gradient(155deg, #0047ff 0%, #7c3aed 48%, #e60067 100%);
+        }
+
+        /* Subtle animations for Cat Mascot Emblem */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes pulseEyes {
+            0%, 100% { filter: drop-shadow(0 0 4px #ff4d4d); }
+            50% { filter: drop-shadow(0 0 12px #ff2a85); }
+        }
+        .cat-eyes-glow {
+            animation: pulseEyes 2.6s ease-in-out infinite;
+        }
+
+        /* Equalizer Bars for Call Center Audio Widget */
+        @keyframes eqBounce {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #00e5ff, #ff2a85);
+            height: 5px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite 0s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.75s ease-in-out infinite 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s ease-in-out infinite 0.3s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.75s ease-in-out infinite 0.45s; }
+    </style>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-hotPink selection:text-white">
+
+    <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Custom Black Cat Headset Mascot SVG Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-lg shadow-hotPink/20 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Double Circular Ring -->
+                            <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#050507" stroke-width="5"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#050507" stroke-width="2"/>
+                            <!-- Cat Ears -->
+                            <path d="M36 42 L31 21 L49 32 Z" fill="#111114" stroke="#050507" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M84 42 L89 21 L71 32 Z" fill="#111114" stroke="#050507" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Cat Body -->
+                            <path d="M40 70 C36 86 35 100 39 107 L81 107 C85 100 84 86 80 70 Z" fill="#111114"/>
+                            <!-- Cat Tail -->
+                            <path d="M80 98 C97 96 99 78 92 67" fill="none" stroke="#111114" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Cat Head -->
+                            <ellipse cx="60" cy="52" rx="26" ry="22" fill="#18181b" stroke="#050507" stroke-width="2"/>
+                            <!-- Headset Band -->
+                            <path d="M33 52 A27 25 0 0 1 87 52" fill="none" stroke="#050507" stroke-width="5.5" stroke-linecap="round"/>
+                            <!-- Earcups -->
+                            <rect x="27" y="45" width="10" height="16" rx="4" fill="#27272a" stroke="#050507" stroke-width="2"/>
+                            <rect x="83" y="45" width="10" height="16" rx="4" fill="#27272a" stroke="#050507" stroke-width="2"/>
+                            <!-- Glowing Red/Coral Sleepy Eyes -->
+                            <g class="cat-eyes-glow">
+                                <ellipse cx="49" cy="52" rx="7" ry="4.5" fill="#ff4d4d"/>
+                                <path d="M42 51 Q49 48 56 51" stroke="#111114" stroke-width="3" fill="none"/>
+                                <ellipse cx="71" cy="52" rx="7" ry="4.5" fill="#ff4d4d"/>
+                                <path d="M64 51 Q71 48 78 51" stroke="#111114" stroke-width="3" fill="none"/>
+                            </g>
+                            <!-- Nose & Frown/Smirk -->
+                            <polygon points="57,59 63,59 60,62" fill="#050507"/>
+                            <path d="M55 66 Q60 63 65 66" stroke="#3f3f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <!-- Whiskers -->
+                            <path d="M35 58 L25 56 M36 62 L26 63 M85 58 L95 56 M84 62 L94 63" stroke="#050507" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Headset Mic Boom -->
+                            <path d="M86 58 Q80 68 65 69" fill="none" stroke="#050507" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="64" cy="69" r="3" fill="#ff2a85"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-white">Insomniacs<span class="text-neonPink">Lead</span><span class="text-neonCyan">Lab</span></span>
+                        <span class="text-[8.5px] font-bold tracking-[0.18em] text-slate-400 uppercase mt-1">Global Outsourcing &amp; Lead Gen Lab</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation (CAREERS right before REVIEWS, NO PRICING) -->
+                <nav class="hidden xl:flex items-center gap-5 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    <a href="#home" class="hover:text-neonCyan transition-colors">Home</a>
+                    <a href="#about" class="hover:text-neonCyan transition-colors">About Us</a>
+                    <a href="#team" class="hover:text-neonCyan transition-colors">Team</a>
+                    <a href="#gallery" class="hover:text-neonCyan transition-colors">Gallery</a>
+                    <a href="#industries" class="hover:text-neonCyan transition-colors">Industries</a>
+                    <a href="#solutions" class="hover:text-neonCyan transition-colors">Solutions</a>
+                    <a href="#careers" class="text-neonPink hover:text-white transition-colors">Careers</a>
+                    <a href="#reviews" class="hover:text-neonCyan transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-neonCyan transition-colors">Contact Us</a>
+                </nav>
+
+                <!-- Desktop Right CTA -->
+                <div class="hidden lg:flex items-center gap-3 shrink-0">
+                    <a href="#contact" onclick="prefillQuote('Custom Outbound Campaign')" class="btn-neon-pink px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-neonPink"></i> Get In Touch
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle menu" class="xl:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-6 space-y-1.5">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">About Us</a>
+            <a href="#team" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Team</a>
+            <a href="#gallery" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Gallery</a>
+            <a href="#industries" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Industries</a>
+            <a href="#solutions" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Solutions</a>
+            <a href="#careers" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-neonPink font-semibold hover:bg-white/5">Careers</a>
+            <a href="#reviews" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Reviews</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-neonCyan">Contact Us</a>
+            <div class="pt-3">
+                <a href="#contact" class="mobile-link btn-neon-pink block text-center py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (BLACK BG) ==================== -->
+    <section id="home" class="relative bg-obsidian pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden">
+        <div class="absolute top-20 right-0 w-[520px] h-[520px] bg-neonPink/12 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[440px] h-[440px] bg-neonCyan/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Left Content -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-neonCyan tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-neonPink animate-pulse"></span>
+                        Global Cold Calling, Telesales &amp; Lead Generation Lab
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-[54px] font-black uppercase leading-[1.06] tracking-tight text-white">
+                        TRANSFORM YOUR OUTREACH WITH <span class="bg-gradient-to-r from-neonCyan via-neonPurple to-neonPink bg-clip-text text-transparent">INSOMNIACSLEADLAB</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Dedicated outbound cold calling pods, B2B appointment setters, inbound sales closers, and 24/7 QA-monitored support built for brands that never sleep on growth.
+                    </p>
+
+                    <!-- Dual Neon Outlined Pill Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#solutions" class="btn-neon-pink px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest">
+                            GET STARTED
+                        </a>
+                        <a href="#contact" class="btn-neon-cyan px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest">
+                            CONTACT US
+                        </a>
+                    </div>
+
+                    <!-- Trust Strip -->
+                    <div class="pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mb-3">Trusted by 150+ high-growth revenue teams</p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-400 font-heading font-bold text-xs sm:text-sm tracking-wider">
+                            <span><i class="fa-solid fa-solar-panel mr-1.5 text-neonCyan"></i>SolarGrid US</span>
+                            <span><i class="fa-solid fa-building-shield mr-1.5 text-neonPink"></i>ApexFacility</span>
+                            <span><i class="fa-solid fa-chart-pie mr-1.5 text-neonPurple"></i>MeridianCap</span>
+                            <span><i class="fa-solid fa-heart-pulse mr-1.5 text-electricBlue"></i>CareBridge</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Hero Glowing Cat-Headset Emblem -->
+                <div class="flex justify-center items-center">
+                    <div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center animate-float">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-neonCyan/25 via-neonPurple/20 to-neonPink/25 blur-2xl"></div>
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white p-2 shadow-[0_0_50px_rgba(255,42,133,0.35)] flex items-center justify-center">
+                            <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="120" cy="120" r="112" fill="#ffffff" stroke="#050507" stroke-width="8"/>
+                                <circle cx="120" cy="120" r="100" fill="none" stroke="#050507" stroke-width="3.5"/>
+                                <!-- Ears -->
+                                <path d="M74 84 L64 42 L98 64 Z" fill="#111114" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M166 84 L176 42 L142 64 Z" fill="#111114" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+                                <!-- Body -->
+                                <path d="M80 138 C72 170 70 198 78 214 L162 214 C170 198 168 170 160 138 Z" fill="#111114"/>
+                                <!-- Subtle fur marks -->
+                                <path d="M104 166 L108 176 M120 168 L120 179 M136 166 L132 176" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Tail -->
+                                <path d="M160 196 C196 192 200 156 184 134" fill="none" stroke="#111114" stroke-width="11" stroke-linecap="round"/>
+                                <!-- Head -->
+                                <ellipse cx="120" cy="104" rx="52" ry="44" fill="#18181b" stroke="#050507" stroke-width="3"/>
+                                <!-- Headset Band -->
+                                <path d="M66 104 A54 50 0 0 1 174 104" fill="none" stroke="#050507" stroke-width="10" stroke-linecap="round"/>
+                                <!-- Earcups -->
+                                <rect x="54" y="90" width="20" height="32" rx="8" fill="#27272a" stroke="#050507" stroke-width="3.5"/>
+                                <rect x="166" y="90" width="20" height="32" rx="8" fill="#27272a" stroke="#050507" stroke-width="3.5"/>
+                                <!-- Glowing Sleepy Coral/Red Eyes -->
+                                <g class="cat-eyes-glow">
+                                    <ellipse cx="98" cy="105" rx="14" ry="9" fill="#ff4d4d"/>
+                                    <path d="M84 102 Q98 96 112 102" stroke="#111114" stroke-width="6" fill="none"/>
+                                    <ellipse cx="142" cy="105" rx="14" ry="9" fill="#ff4d4d"/>
+                                    <path d="M128 102 Q142 96 156 102" stroke="#111114" stroke-width="6" fill="none"/>
+                                </g>
+                                <!-- Nose & Expression -->
+                                <polygon points="114,118 126,118 120,124" fill="#050507"/>
+                                <path d="M110 132 Q120 126 130 132" stroke="#3f3f46" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                <!-- Whiskers -->
+                                <path d="M70 116 L48 112 M72 124 L50 126 M170 116 L192 112 M168 124 L190 126" stroke="#050507" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Mic Boom -->
+                                <path d="M172 116 Q160 136 130 138" fill="none" stroke="#050507" stroke-width="4.5" stroke-linecap="round"/>
+                                <circle cx="128" cy="138" r="5.5" fill="#ff2a85"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. AUTO-COUNTING STATS BAR (HIGH CONTRAST) ==================== -->
+    <section id="stats" class="bg-obsidian pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-charcoal border border-white/15 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-neonCyan via-neonPurple to-neonPink"></div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="space-y-1.5">
+                        <i class="fa-regular fa-calendar-check text-2xl sm:text-3xl text-neonPink mb-1"></i>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+                            <span class="counter" data-target="15">0</span><span class="text-neonPink">+</span>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm font-medium">Years of Experience</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <i class="fa-solid fa-users text-2xl sm:text-3xl text-neonCyan mb-1"></i>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+                            <span class="counter" data-target="200">0</span><span class="text-neonCyan">+</span>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm font-medium">Skilled Professionals</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <i class="fa-regular fa-handshake text-2xl sm:text-3xl text-electricBlue mb-1"></i>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+                            <span class="counter" data-target="150">0</span><span class="text-electricBlue">+</span>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm font-medium">Global Clients</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <i class="fa-solid fa-shield-halved text-2xl sm:text-3xl text-neonPurple mb-1"></i>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+                            <span class="counter" data-target="98">0</span><span class="text-neonPurple">%</span>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm font-medium">QA Accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT US (WHITE BG) ==================== -->
+    <section id="about" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <!-- Editorial Block -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="text-hotPink text-xs font-extrabold uppercase tracking-[0.22em]">About Us</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase leading-[1.06] text-black">
+                        INSOMNIACSLEADLAB: <span class="text-electricBlue">GLOBAL OUTBOUND LEADERS</span>
+                    </h2>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-800">People Before Churn</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-50 border border-pink-200 text-hotPink">Daily QA Calibration</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 border border-sky-200 text-electricBlue">Zero-Script Fatigue</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Born to bridge high-growth revenue teams with disciplined voice operations, <strong class="text-black">InsomniacsLeadLab</strong> operates around the clock from Dhaka, Bangladesh to power outbound pipelines for US, UK, AU, and EU companies.
+                    </p>
+                    <p>
+                        Our mission is simple: recruit sharp communicators, train them on real buyer psychology and compliance guardrails, and give every partner transparent CRM attribution—from live huddles to every qualified calendar booking.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="text-electricBlue font-heading font-extrabold text-sm">Mission</div>
+                            <p class="text-xs text-slate-600 mt-1">Turn cold lists into predictable, compliant revenue pipelines.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="text-hotPink font-heading font-extrabold text-sm">Culture</div>
+                            <p class="text-xs text-slate-600 mt-1">Performance bonuses, live coaching, and high-energy floor ops.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="text-purple-700 font-heading font-extrabold text-sm">Standards</div>
+                            <p class="text-xs text-slate-600 mt-1">NDA-first operations, DNC scrubbing, and 98% QA accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Badges -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="text-electricBlue font-heading font-extrabold text-sm"><i class="fa-solid fa-file-shield mr-1.5"></i>NDA Protected</div>
+                    <p class="text-xs text-slate-600 mt-1">Strict IP &amp; script confidentiality on day one.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="text-hotPink font-heading font-extrabold text-sm"><i class="fa-solid fa-phone-slash mr-1.5"></i>DNC Scrubbing</div>
+                    <p class="text-xs text-slate-600 mt-1">List hygiene &amp; suppression workflows.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="text-purple-700 font-heading font-extrabold text-sm"><i class="fa-solid fa-scale-balanced mr-1.5"></i>TCPA Aware</div>
+                    <p class="text-xs text-slate-600 mt-1">Compliant disclosure &amp; consent logging.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="text-blue-700 font-heading font-extrabold text-sm"><i class="fa-solid fa-lock mr-1.5"></i>GDPR Ready</div>
+                    <p class="text-xs text-slate-600 mt-1">Role-based access &amp; encrypted CRM sync.</p>
+                </div>
+            </div>
+
+            <!-- 4-Step Onboarding -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white border-2 border-electricBlue/30 rounded-2xl p-6 shadow-sm">
+                    <div class="text-electricBlue font-heading font-extrabold text-xs tracking-widest mb-2">STEP 01 • DAYS 1–2</div>
+                    <h3 class="font-heading font-extrabold text-lg text-black mb-2">ICP &amp; Script Calibration</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">We map buyer personas, gatekeeper bypass openers, objection trees, and qualification checklists.</p>
+                </div>
+                <div class="bg-white border-2 border-hotPink/30 rounded-2xl p-6 shadow-sm">
+                    <div class="text-hotPink font-heading font-extrabold text-xs tracking-widest mb-2">STEP 02 • DAYS 3–5</div>
+                    <h3 class="font-heading font-extrabold text-lg text-black mb-2">Pod Selection &amp; Dialer</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Dedicated callers and QA leads are provisioned into your CRM, calendar, and local DID pools.</p>
+                </div>
+                <div class="bg-white border-2 border-purple-400/40 rounded-2xl p-6 shadow-sm">
+                    <div class="text-purple-700 font-heading font-extrabold text-xs tracking-widest mb-2">STEP 03 • WEEK 2+</div>
+                    <h3 class="font-heading font-extrabold text-lg text-black mb-2">Live QA &amp; Coaching</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Call recordings are scored across tonality, compliance, and discovery depth with daily huddles.</p>
+                </div>
+                <div class="bg-white border-2 border-blue-400/40 rounded-2xl p-6 shadow-sm">
+                    <div class="text-blue-700 font-heading font-extrabold text-xs tracking-widest mb-2">STEP 04 • ONGOING</div>
+                    <h3 class="font-heading font-extrabold text-lg text-black mb-2">Revenue Scaling</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Weekly show-rate and conversion reviews unlock smooth multi-pod expansion.</p>
+                </div>
+            </div>
+
+            <!-- Live Global Shift Clocks -->
+            <div class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="font-heading font-bold text-base uppercase tracking-wider text-white">Live Global Shift Coverage</h3>
+                        <p class="text-xs text-slate-400">Synchronized outbound &amp; support desks across primary client time zones.</p>
+                    </div>
+                    <span class="text-xs font-semibold text-emerald-400"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>24/7 Lab Active</span>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="shift-clocks">
+                    <div class="bg-charcoal border border-white/10 rounded-xl p-4">
+                        <div class="text-[11px] uppercase tracking-wider text-neonCyan font-bold">US Eastern (EST/EDT)</div>
+                        <div class="font-heading text-2xl font-extrabold text-white mt-1" data-tz="America/New_York">--:--:--</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Prime Outbound Window</div>
+                    </div>
+                    <div class="bg-charcoal border border-white/10 rounded-xl p-4">
+                        <div class="text-[11px] uppercase tracking-wider text-neonPink font-bold">Australia (Sydney)</div>
+                        <div class="font-heading text-2xl font-extrabold text-white mt-1" data-tz="Australia/Sydney">--:--:--</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">APAC Telesales Desk</div>
+                    </div>
+                    <div class="bg-charcoal border border-white/10 rounded-xl p-4">
+                        <div class="text-[11px] uppercase tracking-wider text-neonPurple font-bold">UK (London)</div>
+                        <div class="font-heading text-2xl font-extrabold text-white mt-1" data-tz="Europe/London">--:--:--</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">EMEA B2B Pod</div>
+                    </div>
+                    <div class="bg-charcoal border border-white/10 rounded-xl p-4">
+                        <div class="text-[11px] uppercase tracking-wider text-electricBlue font-bold">HQ (Dhaka)</div>
+                        <div class="font-heading text-2xl font-extrabold text-white mt-1" data-tz="Asia/Dhaka">--:--:--</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Free School Street Hub</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DUAL COLORFUL SPOTLIGHT CARDS (INSPIRED BY SCREENSHOT) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <!-- Solid Hot Pink Card -->
+                <div class="bg-hotPink text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between min-h-[260px]">
+                    <div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-black uppercase tracking-tight">CLIENTS &amp; ADVERTISERS</h3>
+                        <p class="text-white/90 text-sm sm:text-base mt-3 max-w-md leading-relaxed">
+                            An ally you can depend on. Deploy dedicated cold calling pods, B2B appointment setters, and QA-monitored lead generation built to fill your calendar.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <a href="#contact" onclick="prefillQuote('Clients & Advertisers Custom Proposal')" class="inline-block px-7 py-2.5 rounded-full border-2 border-white text-white font-heading font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-hotPink transition-all">
+                            Request Proposal
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Solid Electric Blue Card -->
+                <div class="bg-electricBlue text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between min-h-[260px]">
+                    <div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-black uppercase tracking-tight">JOIN OUR CALLING FLOOR</h3>
+                        <p class="text-white/90 text-sm sm:text-base mt-3 max-w-md leading-relaxed">
+                            A world of opportunity. Join our energetic Dhaka calling lab with competitive base pay, performance bonuses, live coaching, and global exposure.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <a href="#careers" class="inline-block px-7 py-2.5 rounded-full border-2 border-white text-white font-heading font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-electricBlue transition-all">
+                            Explore Careers
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. TEAM & LEADERSHIP HUB (BLACK BG) ==================== -->
+    <section id="team" class="py-20 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+                <div>
+                    <span class="text-neonPink text-xs font-bold uppercase tracking-[0.2em]">Meet The Leaders</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold uppercase text-white mt-1">Team &amp; Leadership Hub</h2>
+                    <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+                        The directors, floor commanders, QA calibrators, and dialer engineers running InsomniacsLeadLab every shift.
+                    </p>
+                </div>
+
+                <select id="team-dept-select" aria-label="Filter team by department" class="px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-xs font-bold uppercase tracking-wider text-white focus:outline-none focus:border-neonCyan">
+                    <option value="All">Filter: All Departments</option>
+                    <option value="Leadership">Leadership</option>
+                    <option value="Outbound & Sales">Outbound &amp; Sales</option>
+                    <option value="QA & Operations">QA &amp; Operations</option>
+                    <option value="Tech & Dialer">Tech &amp; Dialer</option>
+                </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-8" id="team-filter-pills">
+                <button type="button" data-dept="All" class="team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white">All</button>
+                <button type="button" data-dept="Leadership" class="team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Leadership</button>
+                <button type="button" data-dept="Outbound & Sales" class="team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Outbound &amp; Sales</button>
+                <button type="button" data-dept="QA & Operations" class="team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">QA &amp; Operations</button>
+                <button type="button" data-dept="Tech & Dialer" class="team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Tech &amp; Dialer</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="team-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. GALLERY & MEDIA HUB (WHITE BG) ==================== -->
+    <section id="gallery" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-electricBlue text-xs font-extrabold uppercase tracking-[0.2em]">Inside The Lab</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-black mt-1">Gallery &amp; Media Hub</h2>
+                    <p class="text-sm text-slate-600 mt-1">Click any photo card to inspect in full-screen lightbox view.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="gallery-tabs">
+                    <button type="button" data-album="All" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-electricBlue text-white">All</button>
+                    <button type="button" data-album="Office & Floor" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-700 hover:border-electricBlue">Office &amp; Floor</button>
+                    <button type="button" data-album="Events & Retreats" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-700 hover:border-hotPink">Events &amp; Retreats</button>
+                    <button type="button" data-album="Training" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-700 hover:border-purple-500">Training</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. INDUSTRIES WE SCALE (BLACK BG) ==================== -->
+    <section id="industries" class="py-20 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-neonPink text-xs font-bold uppercase tracking-[0.2em]">Vertical Specialization</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold uppercase text-white mt-1">Industries We Scale</h2>
+                <p class="text-sm text-slate-400 mt-2">Select a vertical to inspect our outbound playbooks, KPIs, and compliance guardrails.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8" id="industry-tabs">
+                <button data-industry="solar" class="industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white">Solar &amp; Home Services</button>
+                <button data-industry="cleaning" class="industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Commercial &amp; Janitorial</button>
+                <button data-industry="mca" class="industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonPurple">MCA &amp; Financial</button>
+                <button data-industry="healthcare" class="industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Healthcare &amp; Medicare</button>
+                <button data-industry="ai" class="industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonPink">AI-Assisted Lead Gen</button>
+            </div>
+
+            <div id="industry-panel" class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 id="ind-title" class="font-heading text-2xl font-extrabold text-white">Solar &amp; Home Services Outbound</h3>
+                    <p id="ind-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Speed-to-lead qualification, utility bill verification, roof-shading pre-checks, and calendar-locked consultations for residential and commercial installers.
+                    </p>
+                    <ul id="ind-bullets" class="space-y-2 text-sm text-slate-300">
+                        <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>Dedicated appointment setters trained on utility rate objections</li>
+                        <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>SMS &amp; calendar confirmation reminders to lift show rates</li>
+                        <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>Direct CRM webhook routing into GoHighLevel &amp; HubSpot</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="#contact" onclick="prefillQuote('Solar & Home Services Pod')" class="btn-neon-pink inline-block px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            Launch This Vertical
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-5">
+                        <div class="text-xs text-slate-400">Avg. Connect Lift</div>
+                        <div id="ind-kpi1" class="font-heading text-3xl font-extrabold text-neonCyan mt-1">+38%</div>
+                    </div>
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-5">
+                        <div class="text-xs text-slate-400">Show Rate</div>
+                        <div id="ind-kpi2" class="font-heading text-3xl font-extrabold text-neonPink mt-1">81%</div>
+                    </div>
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-5 col-span-2">
+                        <div class="text-xs text-slate-400">Primary Compliance Focus</div>
+                        <div id="ind-kpi3" class="font-heading text-base font-bold text-white mt-1">TCPA Consent Logging + DNC Suppression</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. SOLUTIONS / ENGAGEMENT MODELS (WHITE BG, NO PRICING) ==================== -->
+    <section id="solutions" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-hotPink text-xs font-extrabold uppercase tracking-[0.2em]">Tailored Engagement</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-black mt-1">Solutions &amp; Engagement Models</h2>
+                <p class="text-sm text-slate-600 mt-2">Every campaign is custom-scoped to your target market, dialer setup, and volume goals. Request a custom proposal with zero upfront obligation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <!-- Card 1: Dedicated Seat Pod -->
+                <div class="bg-electricBlue text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl hover:-translate-y-1 transition-all">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-white/80">Growth Pod</span>
+                        <h3 class="font-heading text-2xl font-black uppercase mt-2 mb-4">Dedicated Seat Pod</h3>
+                        <p class="text-sm text-white/90 mb-6 leading-relaxed">Full-time trained callers embedded directly inside your CRM and daily sales workflow.</p>
+                        <ul class="space-y-2.5 text-sm text-white/95 mb-8">
+                            <li><i class="fa-solid fa-check mr-2"></i>Dedicated outbound caller or SDR</li>
+                            <li><i class="fa-solid fa-check mr-2"></i>CRM logging &amp; daily EOD summary</li>
+                            <li><i class="fa-solid fa-check mr-2"></i>Free replacement guarantee</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="prefillQuote('Dedicated Seat Pod — Custom Proposal')" class="block text-center py-3 rounded-full border-2 border-white text-white font-heading font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-electricBlue transition-all">
+                        Request Custom Quote
+                    </a>
+                </div>
+
+                <!-- Card 2: Outbound Calling Engine -->
+                <div class="bg-hotPink text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl lg:-translate-y-2 hover:-translate-y-3 transition-all">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-widest mb-2">Most Requested</span>
+                        <h3 class="font-heading text-2xl font-black uppercase mt-1 mb-4">Outbound Calling Engine</h3>
+                        <p class="text-sm text-white/90 mb-6 leading-relaxed">High-velocity calling pods with team leads, multi-line dialer readiness, and continuous script tuning.</p>
+                        <ul class="space-y-2.5 text-sm text-white/95 mb-8">
+                            <li><i class="fa-solid fa-check mr-2"></i>Multi-line dialer readiness &amp; QA scoring</li>
+                            <li><i class="fa-solid fa-check mr-2"></i>Dedicated Team Lead &amp; call recordings</li>
+                            <li><i class="fa-solid fa-check mr-2"></i>Script A/B testing &amp; objection tuning</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="prefillQuote('Outbound Calling Engine — Custom Proposal')" class="block text-center py-3 rounded-full border-2 border-white text-white font-heading font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-hotPink transition-all">
+                        Request Custom Proposal
+                    </a>
+                </div>
+
+                <!-- Card 3: Qualified Appointment Setting -->
+                <div class="bg-obsidian text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl hover:-translate-y-1 transition-all border border-slate-800">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-neonCyan">Performance Focus</span>
+                        <h3 class="font-heading text-2xl font-black uppercase mt-2 mb-4">Qualified Appointment Setting</h3>
+                        <p class="text-sm text-slate-300 mb-6 leading-relaxed">BANT and ICP-verified meetings booked straight onto your closers' calendars with reminder workflows.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+                            <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>BANT/ICP-verified calendar bookings</li>
+                            <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>SMS reminders &amp; show-rate tracking</li>
+                            <li><i class="fa-solid fa-check text-neonCyan mr-2"></i>Ideal for high-ticket B2B &amp; home services</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="prefillQuote('Qualified Appointment Setting — Custom Proposal')" class="btn-neon-cyan block text-center py-3 rounded-full font-heading font-bold text-xs uppercase tracking-widest">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. GRADIENT "7" PLAYBOOK FEATURE BANNER (BLACK BG) ==================== -->
+    <section class="py-20 bg-obsidian text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Bold "7" Blue-to-Magenta Gradient Visual -->
+                <div class="lg:col-span-6 relative flex items-center justify-center min-h-[260px] sm:min-h-[320px]">
+                    <div class="seven-gradient w-64 sm:w-80 h-64 sm:h-80 rounded-3xl flex items-center justify-center p-8 shadow-[0_0_60px_rgba(230,0,103,0.35)] relative overflow-hidden">
+                        <span class="font-heading font-black text-[200px] sm:text-[240px] leading-none text-white/20 select-none absolute -top-6 -right-4">7</span>
+                        <div class="relative z-10 text-left">
+                            <h3 class="font-heading text-2xl sm:text-3xl font-black uppercase leading-tight text-white">
+                                7 ESSENTIAL AI &amp; COLD CALLING TIPS EVERY TEAM NEEDS TO KNOW
+                            </h3>
+                            <div class="w-4 h-4 border-2 border-white rotate-45 mt-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Description & CTA -->
+                <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                    <span class="text-neonCyan text-xs font-bold uppercase tracking-[0.2em]">Free Lab Playbook</span>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Visit our Cold Calling Launch Checklist to learn exactly how top outbound pods combine human empathy with smart QA calibration, DNC scrubbing, and live objection handling right now.
+                    </p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Explore actionable frameworks designed to help your team lift connect rates, improve appointment show rates, and scale revenue cleanly.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="openChecklistModal()" class="btn-neon-pink px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                            Open Cold Calling Checklist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. CASE STUDIES & TESTIMONIALS (WHITE BG) ==================== -->
+    <section id="case-studies" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-electricBlue text-xs font-extrabold uppercase tracking-[0.2em]">Verified Outcomes</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-black mt-1">Case Studies &amp; Testimonials</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="case-filters">
+                    <button data-filter="all" class="case-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white">All</button>
+                    <button data-filter="outbound" class="case-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">Outbound</button>
+                    <button data-filter="support" class="case-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">24/7 Support</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="case-grid">
+                <div data-cat="outbound" class="case-card bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-hotPink">Solar EPC • US Market</span>
+                    <h3 class="font-heading font-extrabold text-lg text-black">164 Qualified Consultations / Mo</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-black">Problem:</strong> Slow speed-to-lead caused 52% drop-off. <strong class="text-black">Strategy:</strong> Dedicated InsomniacsLeadLab pod with sub-90s callback SLA. <strong class="text-electricBlue">Result:</strong> 3.4x pipeline velocity.</p>
+                    <p class="text-xs italic text-slate-700 border-t border-slate-200 pt-3">“InsomniacsLeadLab fixed our calendar show rate in three weeks.” — Daniel K., VP Sales</p>
+                </div>
+
+                <div data-cat="outbound" class="case-card bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-electricBlue">Commercial Cleaning • AU</span>
+                    <h3 class="font-heading font-extrabold text-lg text-black">42 Walkthroughs Booked in 30 Days</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-black">Problem:</strong> Gatekeepers blocked facility outreach. <strong class="text-black">Strategy:</strong> Direct-dial enrichment + decision-maker scripts. <strong class="text-hotPink">Result:</strong> Consistent weekly on-site audits.</p>
+                    <p class="text-xs italic text-slate-700 border-t border-slate-200 pt-3">“Best outbound discipline we have ever outsourced.” — Hannah R., Managing Director</p>
+                </div>
+
+                <div data-cat="support" class="case-card bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">Fintech SaaS • UK &amp; EU</span>
+                    <h3 class="font-heading font-extrabold text-lg text-black">14s Median Live Response Time</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-black">Problem:</strong> Night-shift ticket backlog. <strong class="text-black">Strategy:</strong> Follow-the-sun voice + chat desk with 98.4% QA. <strong class="text-electricBlue">Result:</strong> -44% churn rate.</p>
+                    <p class="text-xs italic text-slate-700 border-t border-slate-200 pt-3">“Customers genuinely think their agents sit in our London HQ.” — Tariq M., COO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 11. TECH STACK & DIALER INTEGRATIONS (BLACK BG) ==================== -->
+    <section id="tech-stack" class="py-16 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-neonCyan text-xs font-bold uppercase tracking-[0.2em]">Seamless Stack</span>
+                <h2 class="font-heading text-3xl font-extrabold uppercase text-white mt-1">CRM, Dialer &amp; QA Integrations</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="bg-charcoal border border-white/10 rounded-xl p-5 text-center card-cyan transition-all">
+                    <i class="fa-brands fa-hubspot text-2xl text-neonPink mb-2"></i>
+                    <div class="font-heading font-bold text-sm">HubSpot</div>
+                    <div class="text-[11px] text-slate-400">Deal &amp; Sequence Sync</div>
+                </div>
+                <div class="bg-charcoal border border-white/10 rounded-xl p-5 text-center card-pink transition-all">
+                    <i class="fa-solid fa-layer-group text-2xl text-neonCyan mb-2"></i>
+                    <div class="font-heading font-bold text-sm">GoHighLevel</div>
+                    <div class="text-[11px] text-slate-400">SMS &amp; Pipeline Routing</div>
+                </div>
+                <div class="bg-charcoal border border-white/10 rounded-xl p-5 text-center card-purple transition-all">
+                    <i class="fa-brands fa-salesforce text-2xl text-electricBlue mb-2"></i>
+                    <div class="font-heading font-bold text-sm">Salesforce</div>
+                    <div class="text-[11px] text-slate-400">Enterprise Attribution</div>
+                </div>
+                <div class="bg-charcoal border border-white/10 rounded-xl p-5 text-center card-cyan transition-all">
+                    <i class="fa-solid fa-phone-flip text-2xl text-neonPurple mb-2"></i>
+                    <div class="font-heading font-bold text-sm">Vicidial / SIP</div>
+                    <div class="text-[11px] text-slate-400">Predictive &amp; Power Dial</div>
+                </div>
+                <div class="bg-charcoal border border-white/10 rounded-xl p-5 text-center col-span-2 sm:col-span-1 card-pink transition-all">
+                    <i class="fa-solid fa-microphone-lines text-2xl text-emerald-400 mb-2"></i>
+                    <div class="font-heading font-bold text-sm">Live Recording &amp; QA</div>
+                    <div class="text-[11px] text-slate-400">Disposition Audits</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 12. CAREERS HUB (WHITE BG, BEFORE REVIEWS, NO SALARIES) ==================== -->
+    <section id="careers" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-hotPink text-xs font-extrabold uppercase tracking-[0.2em]">Join InsomniacsLeadLab</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-black mt-1">Careers Hub</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="career-filters">
+                    <button data-role="All" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-hotPink text-white">All</button>
+                    <button data-role="Cold Caller" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">Cold Caller</button>
+                    <button data-role="Appointment Setter" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">Appointment Setter</button>
+                    <button data-role="Closer" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">Closer</button>
+                    <button data-role="QA" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">QA</button>
+                    <button data-role="Team Lead" class="career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">Team Lead</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="careers-list"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 13. CLIENT & TEAM REVIEWS (BLACK BG) ==================== -->
+    <section id="reviews" class="py-20 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <span class="text-neonPink text-xs font-bold uppercase tracking-[0.2em]">Verified Feedback</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold uppercase text-white mt-1">Client &amp; Team Reviews</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Ratings from partner revenue teams as well as internal InsomniacsLeadLab calling pods.
+                    </p>
+                </div>
+
+                <!-- Average Rating Breakdown Card -->
+                <div class="bg-charcoal border border-neonCyan/30 rounded-2xl px-6 py-4 flex items-center gap-6">
+                    <div class="text-center">
+                        <div id="review-avg-score" class="font-heading text-4xl font-extrabold text-white">4.9</div>
+                        <div id="review-avg-stars" class="text-amber-400 text-xs mt-1">★★★★★</div>
+                        <div id="review-total-count" class="text-[11px] text-slate-400 mt-0.5">0 Reviews</div>
+                    </div>
+                    <div id="review-breakdown" class="space-y-1.5 min-w-[160px] text-[11px]"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Filter Tabs + Review Cards -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="flex flex-wrap gap-2" id="review-filters">
+                        <button type="button" data-review-filter="All" class="review-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white">All</button>
+                        <button type="button" data-review-filter="Clients" class="review-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan">Clients</button>
+                        <button type="button" data-review-filter="Internal Teams/Offices" class="review-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonPurple">Internal Teams/Offices</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="reviews-grid"></div>
+                </div>
+
+                <!-- Right: Submit a New Review Form -->
+                <div class="lg:col-span-4 bg-charcoal border border-white/15 rounded-2xl p-6 shadow-2xl">
+                    <span class="text-neonCyan text-xs font-bold uppercase tracking-widest">Submit Feedback</span>
+                    <h3 class="font-heading text-xl font-extrabold text-white mt-1 mb-4">Write a Review</h3>
+
+                    <form id="review-form" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Reviewer Name</label>
+                            <input id="rev-name" type="text" required placeholder="e.g., Rafiqul Islam / Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Company / Office or Team Name</label>
+                            <input id="rev-org" type="text" required placeholder="e.g., Free School St Pod B / SolarGrid US" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Reviewer Type / Role</label>
+                            <select id="rev-type" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-neonPink">
+                                <option value="Clients">Client — Partner / VP Sales</option>
+                                <option value="Internal Teams/Offices">Internal Team / Office — Pod or QA Lead</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Star Rating (1–5)</label>
+                            <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan">
+                                <option value="5">5 Stars — Exceptional</option>
+                                <option value="4">4 Stars — Strong</option>
+                                <option value="3">3 Stars — Average</option>
+                                <option value="2">2 Stars — Needs Work</option>
+                                <option value="1">1 Star — Poor</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Review Comment</label>
+                            <textarea id="rev-comment" required rows="4" placeholder="Share campaign results, floor operations, or QA support feedback..." style="resize: vertical; min-height: 96px;" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-neonPink"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-neonPink to-rose-600 hover:opacity-95 text-white font-heading font-bold text-xs uppercase tracking-wider shadow-lg shadow-neonPink/25 transition-all">
+                            Publish Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 14. CONTACT US (WHITE BG) ==================== -->
+    <section id="contact" class="py-20 bg-white text-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Exact Brand Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-hotPink font-extrabold text-xs uppercase tracking-widest">Contact Us</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-black uppercase text-black mt-1">GET IN TOUCH</h2>
+                        <p class="text-slate-600 text-sm mt-2">
+                            Request a custom outbound pod, campaign consultation, or 24/7 customer support proposal.
+                        </p>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-800">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center text-hotPink shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Office Address</div>
+                                <span class="font-semibold">1754/175 Free School Street, Dhaka, Bangladesh</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-electricBlue shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Email</div>
+                                <a href="mailto:insomniacsleadlab@gmail.com" class="font-semibold hover:text-electricBlue">insomniacsleadlab@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Phone</div>
+                                <a href="tel:+12078204612" class="font-semibold hover:text-purple-700">+1 207-820-4612</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0"><i class="fa-brands fa-facebook-f"></i></div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Facebook</div>
+                                <a href="https://www.facebook.com/insomniacsleadlab/" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-blue-600">facebook.com/insomniacsleadlab</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <h3 class="font-heading text-lg font-bold uppercase tracking-wide text-white mb-6">
+                            Request a Custom Proposal
+                        </h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" required placeholder="First Name" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan">
+                                <input type="text" required placeholder="Last Name" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan">
+                                <input type="tel" required placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan">
+                            </div>
+                            <textarea id="contact-message" required placeholder="Tell us about your campaign, target market, CRM, and pod size..." style="resize: vertical; min-height: 140px;" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonPink"></textarea>
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-hotPink to-neonPink hover:opacity-95 text-white font-heading font-bold text-sm uppercase tracking-wider shadow-lg shadow-neonPink/25 transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 15. GRADIENT NEWSLETTER BANNER ==================== -->
+    <section class="newsletter-gradient py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <form id="newsletter-form" class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="text-center lg:text-left">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white">
+                        Stay Up To Date With InsomniacsLeadLab
+                    </h2>
+                </div>
+                <div class="w-full lg:w-auto space-y-2">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" required placeholder="First Name" class="px-4 py-2.5 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/80 text-sm focus:outline-none focus:bg-white/30">
+                        <input type="email" required placeholder="Email Address" class="px-4 py-2.5 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/80 text-sm focus:outline-none focus:bg-white/30">
+                        <button type="submit" class="px-7 py-2.5 rounded-full bg-obsidian/90 hover:bg-obsidian text-white font-bold text-xs uppercase tracking-wider border border-white/30 transition-all">
+                            Subscribe
+                        </button>
+                    </div>
+                    <label class="flex items-center justify-center lg:justify-start gap-2 text-xs text-white/90 cursor-pointer">
+                        <input type="checkbox" required class="rounded accent-obsidian">
+                        <span>I agree to the <button type="button" onclick="openLegalModal('Terms & Conditions')" class="underline font-semibold">Terms &amp; Conditions</button></span>
+                    </label>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 16. DARK FOOTER ==================== -->
+    <footer class="bg-obsidian border-t border-white/10 pt-14 pb-8 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+
+                <div class="space-y-3">
+                    <span class="font-heading font-extrabold text-xl text-white">Insomniacs<span class="text-neonPink">Lead</span><span class="text-neonCyan">Lab</span></span>
+                    <p class="text-xs leading-relaxed">
+                        Global Outsourcing &amp; Lead Generation Lab delivering high-converting cold calling, appointment setting, and QA-monitored customer support.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">Quick Links</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <a href="#home" class="hover:text-neonCyan">Home</a>
+                        <a href="#industries" class="hover:text-neonCyan">Industries</a>
+                        <a href="#about" class="hover:text-neonCyan">About Us</a>
+                        <a href="#solutions" class="hover:text-neonCyan">Solutions</a>
+                        <a href="#careers" class="hover:text-neonCyan">Careers</a>
+                        <a href="#reviews" class="hover:text-neonCyan">Reviews</a>
+                        <a href="#case-studies" class="hover:text-neonCyan">Case Studies</a>
+                        <a href="#contact" class="hover:text-neonCyan">Contact</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">Support &amp; Legal</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button type="button" onclick="openLegalModal('Privacy Policy')" class="hover:text-neonPink">Privacy Policy</button></li>
+                        <li><button type="button" onclick="openLegalModal('Terms & Conditions')" class="hover:text-neonPink">Terms &amp; Conditions</button></li>
+                        <li><button type="button" onclick="openLegalModal('Cookie Policy')" class="hover:text-neonPink">Cookie Policy</button></li>
+                        <li><button type="button" onclick="openLegalModal('SLA & Compliance Policy')" class="hover:text-neonPink">SLA &amp; Compliance Policy</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">Connect</h4>
+                    <p class="text-xs mb-2 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-neonPink mt-0.5"></i>
+                        1754/175 Free School Street, Dhaka, Bangladesh
+                    </p>
+                    <p class="text-xs mb-2 flex items-start gap-2">
+                        <i class="fa-solid fa-phone text-neonCyan mt-0.5"></i>
+                        +1 207-820-4612
+                    </p>
+                    <p class="text-xs mb-4 flex items-start gap-2">
+                        <i class="fa-solid fa-envelope text-neonPurple mt-0.5"></i>
+                        insomniacsleadlab@gmail.com
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.facebook.com/insomniacsleadlab/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/10 hover:bg-neonPink text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="mailto:insomniacsleadlab@gmail.com" aria-label="Email" class="w-8 h-8 rounded-full bg-white/10 hover:bg-neonCyan text-white flex items-center justify-center text-xs transition"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="tel:+12078204612" aria-label="Phone" class="w-8 h-8 rounded-full bg-white/10 hover:bg-neonPurple text-white flex items-center justify-center text-xs transition"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                All rights reserved © 2026 <span class="text-slate-300 font-semibold">InsomniacsLeadLab</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING CONTROLS ==================== -->
+
+    <!-- Scroll-to-Top Arrow Button (Bottom Right) -->
+    <button id="scroll-top-btn" aria-label="Scroll to top" class="fixed bottom-20 right-6 z-40 w-11 h-11 rounded-full bg-obsidian/95 border border-neonCyan text-neonCyan shadow-[0_0_18px_rgba(0,229,255,0.45)] hover:bg-neonCyan hover:text-obsidian flex items-center justify-center transition-all opacity-0 pointer-events-none">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- Floating Call Center Welcome Voice Widget (Bottom Right) -->
+    <div id="voice-widget" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-obsidian/95 backdrop-blur-md border border-white/15 shadow-2xl rounded-full pl-3.5 pr-2 py-2">
+        <div id="eq-bars" class="flex items-end gap-0.5 h-5 w-5 justify-center">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+        </div>
+        <div class="hidden sm:block leading-tight pr-1">
+            <div class="text-[10px] font-extrabold text-white uppercase tracking-wide">Lab Voice</div>
+            <div id="voice-status" class="text-[9px] text-neonCyan font-semibold">Welcome Greeting</div>
+        </div>
+        <button id="voice-play-btn" title="Play / Pause Welcome Voice" class="w-8 h-8 rounded-full bg-hotPink hover:bg-neonPink text-white flex items-center justify-center text-xs transition">
+            <i id="voice-icon" class="fa-solid fa-play ml-0.5"></i>
+        </button>
+        <button id="voice-replay-btn" title="Replay Welcome Voice" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-[10px] transition">
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+    </div>
+
+    <!-- Tawk.to Style Live Chat Widget (Bottom Left) -->
+    <div class="fixed bottom-5 left-5 z-50 flex flex-col items-start gap-2">
+        <div id="chat-greeting" class="bg-white text-slate-900 rounded-xl px-4 py-2.5 shadow-2xl max-w-[220px] text-xs relative border border-slate-200">
+            <button onclick="document.getElementById('chat-greeting').style.display='none'" class="absolute top-1.5 right-2 text-slate-400 hover:text-slate-700 font-bold">×</button>
+            <p class="font-bold text-slate-900 mb-0.5">Live Chat</p>
+            <p class="text-slate-600">Hi! Welcome to InsomniacsLeadLab. How can we help?</p>
+        </div>
+
+        <div id="chat-box" class="hidden w-80 sm:w-96 bg-charcoal border border-white/15 rounded-2xl shadow-2xl overflow-hidden mb-1">
+            <div class="bg-emerald-600 text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-none">InsomniacsLeadLab Chat</h4>
+                        <span class="text-[11px] text-emerald-100">Online • Ready to help</span>
+                    </div>
+                </div>
+                <button onclick="toggleChatBox()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chat-messages" class="h-60 p-4 overflow-y-auto space-y-3 text-xs bg-obsidian">
+                <div class="flex justify-start">
+                    <div class="bg-charcoal border border-white/10 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-none max-w-[85%]">
+                        Welcome to <strong>InsomniacsLeadLab</strong>! Ask about cold calling pods, lead generation, or careers.
+                    </div>
+                </div>
+            </div>
+            <form id="chat-form" class="p-2.5 bg-charcoal border-t border-white/10 flex gap-2">
+                <input id="chat-input" type="text" placeholder="Write a message..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-obsidian border border-white/10 text-white focus:outline-none focus:border-emerald-500">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+        <button onclick="toggleChatBox()" aria-label="Open Live Chat" class="relative w-14 h-14 rounded-full bg-[#22c55e] hover:bg-[#16a34a] text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span id="chat-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-obsidian">1</span>
+        </button>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-charcoal border border-white/15 rounded-2xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-5 z-50 bg-charcoal border border-neonCyan/40 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 translate-x-[150%]">
+        <i class="fa-solid fa-circle-check text-neonCyan"></i>
+        <span id="toast-msg" class="text-sm font-medium">Success!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-x-[150%]');
+            setTimeout(() => toast.classList.add('translate-x-[150%]'), 3500);
+        }
+
+        // Prefill Quote Message
+        function prefillQuote(label) {
+            const box = document.getElementById('contact-message');
+            if (box) box.value = `Interested in InsomniacsLeadLab — ${label}. Please share availability and custom onboarding steps.`;
+        }
+
+        // Auto-Count Stats Immediately on Page Load
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = +el.dataset.target;
+                const duration = 1800;
+                const startTime = performance.now();
+                function update(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(eased * target);
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = target;
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // Live Shift Clocks
+        function updateClocks() {
+            const now = new Date();
+            document.querySelectorAll('#shift-clocks [data-tz]').forEach(el => {
+                try {
+                    el.textContent = new Intl.DateTimeFormat('en-US', {
+                        timeZone: el.dataset.tz,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    }).format(now);
+                } catch (_) {
+                    el.textContent = '--:--:--';
+                }
+            });
+        }
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        // Team / Leadership Hub Data & Filtering
+        const teamMembers = [
+            { name: 'Mahmudul Hasan', role: 'Founder & Managing Director', dept: 'Leadership', bio: '15+ years scaling outbound revenue centers and international BPO partnerships.', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Nadia Rahman', role: 'VP of Global Operations', dept: 'Leadership', bio: 'Oversees multi-shift SLA delivery, client retention, and executive reporting.', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Tariqul Islam', role: 'Head of Outbound & Telesales', dept: 'Outbound & Sales', bio: 'Architects gatekeeper bypass openers, B2B scripts, and appointment-setting pods.', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Farhana Akter', role: 'Director of QA & Compliance', dept: 'QA & Operations', bio: 'Leads daily call calibration, DNC/TCPA guardrails, and 98% accuracy audits.', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Sajibur Rahman', role: 'Lead Dialer & CRM Architect', dept: 'Tech & Dialer', bio: 'Integrates Vicidial, HubSpot, GoHighLevel webhooks, and carrier reputation pools.', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Mehedi Hasan', role: 'Senior Outbound Pod Commander', dept: 'Outbound & Sales', bio: 'Coaches US/AU solar and commercial cleaning setters on show-rate optimization.', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Tasnim Jahan', role: 'Workforce & Shift Manager', dept: 'QA & Operations', bio: 'Balances live seat occupancy, shrinkage controls, and emergency bench coverage.', img: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=600&q=80' },
+            { name: 'Arifur Zaman', role: 'Voice Infrastructure Engineer', dept: 'Tech & Dialer', bio: 'Maintains low-latency SIP trunks, recording encryption, and failover routing.', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        let activeDept = 'All';
+        const teamDeptSelect = document.getElementById('team-dept-select');
+
+        function renderTeam() {
+            const grid = document.getElementById('team-grid');
+            const filtered = teamMembers.filter(m => activeDept === 'All' || m.dept === activeDept);
+            grid.innerHTML = filtered.map(m => `
+                <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between card-cyan transition-all">
+                    <div>
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+                            <img src="${m.img}" onerror="this.src='https://placehold.co/600x450/0d0f14/ff2a85?text=${encodeURIComponent(m.name)}'" alt="${m.name}" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-neonCyan">${m.dept}</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-0.5">${m.name}</h3>
+                            <p class="text-xs font-semibold text-neonPink mb-2">${m.role}</p>
+                            <p class="text-xs text-slate-400 leading-relaxed">${m.bio}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setTeamDept(dept) {
+            activeDept = dept;
+            if (teamDeptSelect) teamDeptSelect.value = dept;
+            document.querySelectorAll('.team-pill').forEach(btn => {
+                btn.className = btn.dataset.dept === dept
+                    ? 'team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white'
+                    : 'team-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan';
+            });
+            renderTeam();
+        }
+        document.querySelectorAll('.team-pill').forEach(btn => btn.addEventListener('click', () => setTeamDept(btn.dataset.dept)));
+        if (teamDeptSelect) teamDeptSelect.addEventListener('change', e => setTeamDept(e.target.value));
+        renderTeam();
+
+        // Gallery / Media Hub Data & Lightbox
+        const galleryItems = [
+            { title: 'Free School Street Command Floor', album: 'Office & Floor', caption: 'Dual-monitor outbound stations, acoustic pods, and live KPI boards.', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80' },
+            { title: 'Annual Leadership & Pod Retreat', album: 'Events & Retreats', caption: 'Quarterly strategy sync and award ceremony for top appointment setters.', img: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80' },
+            { title: 'Accent & Objection Calibration Lab', album: 'Training', caption: 'Live roleplay drills for solar, B2B SaaS, and commercial cleaning campaigns.', img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80' },
+            { title: 'QA & Supervisor War Room', album: 'Office & Floor', caption: 'Real-time whisper coaching, disposition audits, and CRM sync monitoring.', img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80' },
+            { title: 'Q4 Milestone Celebration', album: 'Events & Retreats', caption: 'Celebrating 150+ global clients and record client show rates.', img: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=80' },
+            { title: 'CRM & Compliance Onboarding', album: 'Training', caption: 'Hands-on HubSpot, GoHighLevel, and DNC suppression certification.', img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80' }
+        ];
+
+        let activeAlbum = 'All';
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const filtered = galleryItems.filter(g => activeAlbum === 'All' || g.album === activeAlbum);
+            grid.innerHTML = filtered.map((g, idx) => `
+                <button type="button" onclick="openLightbox(${idx})" class="group text-left bg-slate-50 border border-slate-200 hover:border-electricBlue rounded-2xl overflow-hidden transition-all shadow-sm">
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-obsidian relative">
+                        <img src="${g.img}" onerror="this.src='https://placehold.co/1200x750/0d0f14/00e5ff?text=${encodeURIComponent(g.title)}'" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3.5 py-1.5 rounded-full bg-obsidian/90 border border-neonCyan text-neonCyan text-xs font-bold">
+                                <i class="fa-solid fa-expand mr-1.5"></i>View Lightbox
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-hotPink">${g.album}</span>
+                        <h3 class="font-heading font-extrabold text-base text-black mt-0.5">${g.title}</h3>
+                        <p class="text-xs text-slate-600 mt-1">${g.caption}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openLightbox(index) {
+            const item = galleryItems[index];
+            if (!item) return;
+            showModal(`
+                <span class="text-xs font-bold uppercase tracking-widest text-neonCyan">${item.album}</span>
+                <h3 class="font-heading text-xl font-bold text-white mt-1 mb-3">${item.title}</h3>
+                <div class="rounded-xl overflow-hidden border border-white/10 bg-obsidian mb-4">
+                    <img src="${item.img}" onerror="this.src='https://placehold.co/1200x750/0d0f14/00e5ff?text=${encodeURIComponent(item.title)}'" alt="${item.title}" class="w-full max-h-[60vh] object-cover">
+                </div>
+                <p class="text-sm text-slate-300 mb-5">${item.caption}</p>
+                <button type="button" onclick="closeModal()" class="btn-neon-cyan w-full py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Close Lightbox</button>
+            `);
+        }
+
+        document.querySelectorAll('.gallery-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeAlbum = btn.dataset.album;
+                document.querySelectorAll('.gallery-tab').forEach(b => {
+                    b.className = 'gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-700 hover:border-electricBlue';
+                });
+                btn.className = 'gallery-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-electricBlue text-white';
+                renderGallery();
+            });
+        });
+        renderGallery();
+
+        // Industries Interactive Tabs
+        const industriesData = {
+            solar: { title: 'Solar & Home Services Outbound', desc: 'Speed-to-lead qualification, utility bill verification, roof-shading pre-checks, and calendar-locked consultations for residential and commercial installers.', bullets: ['Dedicated appointment setters trained on utility rate objections', 'SMS & calendar confirmation reminders to lift show rates', 'Direct CRM webhook routing into GoHighLevel & HubSpot'], kpi1: '+38%', kpi2: '81%', kpi3: 'TCPA Consent Logging + DNC Suppression' },
+            cleaning: { title: 'Commercial & Janitorial Cleaning', desc: 'Multi-touch outreach to property managers, schools, clinics, and logistics hubs to book on-site walkthroughs and recurring facility contracts.', bullets: ['Decision-maker direct dial enrichment', 'Square-footage & frequency discovery scripts', 'Proposal handoff workflows for account executives'], kpi1: '+44%', kpi2: '76%', kpi3: 'NDA & Facility Access Verification' },
+            mca: { title: 'MCA & Financial Services', desc: 'Pre-qualification calling, merchant statement follow-ups, and compliance-checked transfer desks for funding brokers and lending teams.', bullets: ['Strict disclosure & recording adherence', 'Fast live-transfer routing to senior underwriters', 'Daily CRM disposition & pipeline audits'], kpi1: '+52%', kpi2: '74%', kpi3: 'Recorded Consent & Audit Trails' },
+            healthcare: { title: 'Healthcare & Medicare Support', desc: 'Patient intake, benefits verification, appointment reminders, and omnichannel support desks operating under structured access controls.', bullets: ['Empathetic, QA-scored patient communication', 'Zero-storage local workflow compatibility', '24/7 after-hours coverage'], kpi1: '98.6%', kpi2: '89%', kpi3: 'Role-Based Access & HIPAA-Ready SOPs' },
+            ai: { title: 'AI-Assisted Lead Gen', desc: 'Human-in-the-loop calling pods paired with AI call summaries, intent tagging, and automated CRM follow-up sequences.', bullets: ['Instant transcript dispositioning after every call', 'Objection-library updates from live recordings', 'Real-time conversion dashboards'], kpi1: '2.4x', kpi2: '84%', kpi3: 'Automated Suppression & Audit Logs' }
+        };
+
+        document.querySelectorAll('.industry-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.industry-tab').forEach(b => {
+                    b.className = 'industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan';
+                });
+                btn.className = 'industry-tab px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white';
+                const d = industriesData[btn.dataset.industry];
+                document.getElementById('ind-title').textContent = d.title;
+                document.getElementById('ind-desc').textContent = d.desc;
+                document.getElementById('ind-bullets').innerHTML = d.bullets.map(x => `<li><i class="fa-solid fa-check text-neonCyan mr-2"></i>${x}</li>`).join('');
+                document.getElementById('ind-kpi1').textContent = d.kpi1;
+                document.getElementById('ind-kpi2').textContent = d.kpi2;
+                document.getElementById('ind-kpi3').textContent = d.kpi3;
+            });
+        });
+
+        // Case Studies Filter
+        document.querySelectorAll('.case-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.case-btn').forEach(b => {
+                    b.className = 'case-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700';
+                });
+                btn.className = 'case-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white';
+                document.querySelectorAll('.case-card').forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+                });
+            });
+        });
+
+        // Careers Hub (NO SALARIES — "Competitive Base + Performance Bonus")
+        const jobs = [
+            { title: 'Outbound Cold Calling Executive', role: 'Cold Caller', shift: 'US Eastern Shift', comp: 'Competitive Base + Performance Bonus' },
+            { title: 'B2B Appointment Setter (Solar/SaaS)', role: 'Appointment Setter', shift: 'US Central / PST', comp: 'Competitive Base + Performance Bonus' },
+            { title: 'Inbound / Warm Transfer Closer', role: 'Closer', shift: 'Flexible Global Shift', comp: 'Competitive Base + Performance Bonus' },
+            { title: 'Call Quality Assurance (QA) Specialist', role: 'QA', shift: 'Dhaka HQ / Hybrid', comp: 'Competitive Base + Performance Bonus' },
+            { title: 'Outbound Pod Team Lead', role: 'Team Lead', shift: 'US / UK Overlap', comp: 'Competitive Base + Performance Bonus' }
+        ];
+        let activeRole = 'All';
+
+        function renderJobs() {
+            const list = document.getElementById('careers-list');
+            const filtered = jobs.filter(j => activeRole === 'All' || j.role === activeRole);
+            list.innerHTML = filtered.map(j => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between hover:border-hotPink transition-all shadow-sm">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-electricBlue">${j.role}</span>
+                        <h3 class="font-heading font-extrabold text-lg text-black mt-1">${j.title}</h3>
+                        <p class="text-xs text-slate-600 mt-2"><i class="fa-regular fa-clock mr-1.5 text-hotPink"></i>${j.shift}</p>
+                        <p class="text-xs text-slate-700 font-semibold mt-1"><i class="fa-solid fa-star mr-1.5 text-amber-500"></i>${j.comp}</p>
+                    </div>
+                    <button onclick="openCareerModal('${j.title}')" class="mt-5 py-2.5 rounded-full bg-hotPink hover:bg-neonPink text-white font-bold text-xs uppercase tracking-wider transition">Apply Now</button>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.career-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeRole = btn.dataset.role;
+                document.querySelectorAll('.career-filter').forEach(b => {
+                    b.className = 'career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700';
+                });
+                btn.className = 'career-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-hotPink text-white';
+                renderJobs();
+            });
+        });
+        renderJobs();
+
+        // Client & Team Review System (localStorage backed)
+        const REVIEWS_STORAGE_KEY = 'insomniacs_lead_lab_reviews_v1';
+        const defaultReviews = [
+            { id: 'rev-1', name: 'Daniel Kowalski', org: 'SolarGrid US', type: 'Clients', rating: 5, comment: 'Our InsomniacsLeadLab pod lifted qualified consultations to 164/month within 30 days. QA call scoring is remarkably thorough.', date: 'Dec 2026' },
+            { id: 'rev-2', name: 'Free School St Pod B', org: 'Dhaka Floor • US Shift', type: 'Internal Teams/Offices', rating: 5, comment: 'Clear script playbooks, fast dialer failover, and daily TL huddles keep our connect-to-booking ratio consistent across every shift.', date: 'Dec 2026' },
+            { id: 'rev-3', name: 'Hannah Reid', org: 'ApexFacility AU', type: 'Clients', rating: 5, comment: 'Gatekeeper bypasses and walkthrough bookings exceeded our expectations. Direct CRM sync saved our sales directors hours every week.', date: 'Nov 2026' },
+            { id: 'rev-4', name: 'QA & Calibration Desk', org: 'InsomniacsLeadLab Quality Ops', type: 'Internal Teams/Offices', rating: 4, comment: 'DNC scrubbing and recorded consent checklists are strictly enforced before any transfer hits a client calendar.', date: 'Nov 2026' }
+        ];
+
+        function loadReviews() {
+            try {
+                const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(defaultReviews));
+                    return [...defaultReviews];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length ? parsed : [...defaultReviews];
+            } catch (_) {
+                return [...defaultReviews];
+            }
+        }
+
+        let reviewsData = loadReviews();
+        let activeReviewFilter = 'All';
+
+        function renderStars(count) {
+            const safe = Math.max(1, Math.min(5, Number(count) || 5));
+            return '★'.repeat(safe) + '☆'.repeat(5 - safe);
+        }
+
+        function renderReviewSummary() {
+            const total = reviewsData.length;
+            const avg = total ? (reviewsData.reduce((sum, r) => sum + Number(r.rating || 5), 0) / total).toFixed(1) : '5.0';
+            document.getElementById('review-avg-score').textContent = avg;
+            document.getElementById('review-avg-stars').textContent = renderStars(Math.round(Number(avg)));
+            document.getElementById('review-total-count').textContent = `${total} Verified ${total === 1 ? 'Review' : 'Reviews'}`;
+
+            document.getElementById('review-breakdown').innerHTML = [5, 4, 3, 2, 1].map(star => {
+                const count = reviewsData.filter(r => Number(r.rating) === star).length;
+                const pct = total ? Math.round((count / total) * 100) : 0;
+                return `
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 text-slate-300 font-semibold">${star}★</span>
+                        <div class="flex-1 h-1.5 rounded-full bg-obsidian overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neonCyan to-neonPink" style="width: ${pct}%"></div>
+                        </div>
+                        <span class="w-7 text-right text-slate-400">${count}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderReviews() {
+            renderReviewSummary();
+            const grid = document.getElementById('reviews-grid');
+            const filtered = reviewsData.filter(r => activeReviewFilter === 'All' || r.type === activeReviewFilter);
+            grid.innerHTML = filtered.map(r => {
+                const isClient = r.type === 'Clients';
+                return `
+                    <div class="bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between ${isClient ? 'card-cyan' : 'card-purple'} transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isClient ? 'bg-neonCyan/15 text-neonCyan border border-neonCyan/30' : 'bg-neonPurple/15 text-neonPurple border border-neonPurple/30'}">${r.type}</span>
+                                <span class="text-amber-400 text-xs tracking-tight">${renderStars(r.rating)}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">“${r.comment}”</p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                            <div>
+                                <div class="font-heading font-bold text-white">${r.name}</div>
+                                <div class="text-[11px] text-slate-400">${r.org}</div>
+                            </div>
+                            <span class="text-[11px] text-slate-500">${r.date || 'Dec 2026'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('.review-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeReviewFilter = btn.dataset.reviewFilter;
+                document.querySelectorAll('.review-filter').forEach(b => {
+                    b.className = 'review-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-charcoal border border-white/15 text-slate-300 hover:border-neonCyan';
+                });
+                btn.className = 'review-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-neonPink text-white';
+                renderReviews();
+            });
+        });
+
+        document.getElementById('review-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const org = document.getElementById('rev-org').value.trim();
+            const type = document.getElementById('rev-type').value;
+            const rating = Number(document.getElementById('rev-rating').value) || 5;
+            const comment = document.getElementById('rev-comment').value.trim();
+            if (!name || !org || !comment) return;
+
+            const newReview = { id: 'rev-' + Date.now(), name, org, type, rating, comment, date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) };
+            reviewsData = [newReview, ...reviewsData];
+            try { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviewsData)); } catch (_) {}
+            e.target.reset();
+            renderReviews();
+            showToast('Review published!');
+        });
+        renderReviews();
+
+        // Scroll To Top Button
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Form Submissions
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            showToast('Thank you! Your custom proposal request has been sent.');
+            e.target.reset();
+        });
+        document.getElementById('newsletter-form').addEventListener('submit', e => {
+            e.preventDefault();
+            showToast('Subscribed! Welcome to InsomniacsLeadLab updates.');
+            e.target.reset();
+        });
+
+        // Modals
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+        function showModal(html) {
+            modalContent.innerHTML = html;
+            modalOverlay.classList.remove('hidden');
+            modalOverlay.classList.add('flex');
+        }
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+            modalOverlay.classList.remove('flex');
+        }
+        function openChecklistModal() {
+            showModal(`
+                <span class="text-xs font-bold uppercase tracking-widest text-neonPink">Free Lab Resource</span>
+                <h3 class="font-heading text-xl font-bold text-white mt-1 mb-3">7-Point Cold Calling Launch Checklist</h3>
+                <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>1. Verify DNC suppression &amp; carrier reputation before dialing</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>2. Use permission-based curiosity openers in the first 12 seconds</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>3. Define 3 clear disqualifiers &amp; calendar booking criteria</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>4. Map CRM stage triggers &amp; SMS no-show reminders</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>5. Run AI call summary tags &amp; objection library updates</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>6. Audit a daily QA sample for tone and compliance</li>
+                    <li><i class="fa-solid fa-circle-check text-neonCyan mr-2"></i>7. Review weekly connect-to-show-rate ratios with pod leads</li>
+                </ul>
+                <button onclick="closeModal(); showToast('Checklist saved!')" class="w-full py-3 rounded-full bg-gradient-to-r from-hotPink to-neonPink text-white font-bold text-xs uppercase tracking-wider">Save &amp; Close</button>
+            `);
+        }
+        function openCareerModal(preselectedRole = 'Outbound Cold Calling Executive') {
+            showModal(`
+                <span class="text-xs font-bold uppercase tracking-widest text-neonPink">Careers at InsomniacsLeadLab</span>
+                <h3 class="font-heading text-xl font-bold text-white mt-1 mb-4">Submit Application</h3>
+                <form onsubmit="submitApplication(event)" class="space-y-3">
+                    <input type="text" value="${preselectedRole}" required class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                    <input type="text" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                    <input type="email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                    <input type="tel" required placeholder="Phone / WhatsApp Number" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                    <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-hotPink to-neonPink text-white font-bold text-xs uppercase tracking-wider mt-2">Submit Application</button>
+                </form>
+            `);
+        }
+        function openLegalModal(docTitle) {
+            showModal(`
+                <span class="text-xs font-bold uppercase tracking-widest text-neonPurple">Legal &amp; Governance</span>
+                <h3 class="font-heading text-xl font-bold text-white mt-1 mb-3">${docTitle}</h3>
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    InsomniacsLeadLab processes contact submissions, CRM credentials, and QA call audits strictly for contracted outsourcing operations under mutual NDA, DNC/TCPA/GDPR-aligned workflows, and agreed SLA terms.
+                </p>
+                <button onclick="closeModal()" class="btn-neon-purple w-full py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Acknowledge</button>
+            `);
+        }
+        function submitApplication(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('Application submitted! Our talent team will reach out.');
+        }
+
+        // Live Chat Widget
+        function toggleChatBox() {
+            document.getElementById('chat-box').classList.toggle('hidden');
+            document.getElementById('chat-greeting').style.display = 'none';
+            document.getElementById('chat-badge').style.display = 'none';
+        }
+        document.getElementById('chat-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const msgs = document.getElementById('chat-messages');
+            msgs.innerHTML += `<div class="flex justify-end"><div class="bg-emerald-600 text-white px-3.5 py-2 rounded-2xl rounded-tr-none max-w-[85%]">${text}</div></div>`;
+            input.value = '';
+            msgs.scrollTop = msgs.scrollHeight;
+            setTimeout(() => {
+                msgs.innerHTML += `<div class="flex justify-start"><div class="bg-charcoal border border-white/10 text-slate-200 px-3.5 py-2 rounded-2xl rounded-tl-none max-w-[85%]">Thanks for messaging <strong>InsomniacsLeadLab</strong>! A specialist will reply shortly.</div></div>`;
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 700);
+        });
+
+        // Call Center Welcome Voice (Web Speech API)
+        const WELCOME_SCRIPT = "Welcome to InsomniacsLeadLab, your global outsourcing and lead generation lab. Explore our dedicated outbound pods, open careers, and verified reviews. How can we help scale your business today?";
+        const voicePlayBtn = document.getElementById('voice-play-btn');
+        const voiceReplayBtn = document.getElementById('voice-replay-btn');
+        const voiceIcon = document.getElementById('voice-icon');
+        const eqBars = document.getElementById('eq-bars');
+        const voiceStatus = document.getElementById('voice-status');
+        let isSpeaking = false;
+        let hasAutoPlayed = false;
+
+        function setVoiceUI(playing, label) {
+            isSpeaking = playing;
+            if (playing) {
+                eqBars.classList.add('eq-playing');
+                voiceIcon.className = 'fa-solid fa-pause';
+                voiceStatus.textContent = label || 'Playing...';
+            } else {
+                eqBars.classList.remove('eq-playing');
+                voiceIcon.className = 'fa-solid fa-play ml-0.5';
+                voiceStatus.textContent = label || 'Welcome Greeting';
+            }
+        }
+
+        function playWelcomeVoice() {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(WELCOME_SCRIPT);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.98;
+            utterance.pitch = 1.05;
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => /Google US English|Samantha|Zira|Jenny|Aria/i.test(v.name)) || voices.find(v => v.lang && v.lang.startsWith('en'));
+            if (preferred) utterance.voice = preferred;
+            utterance.onstart = () => { hasAutoPlayed = true; setVoiceUI(true, 'Playing...'); };
+            utterance.onend = () => setVoiceUI(false, 'Replay Greeting');
+            utterance.onerror = () => setVoiceUI(false, 'Welcome Greeting');
+            window.speechSynthesis.speak(utterance);
+        }
+
+        voicePlayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                setVoiceUI(false, 'Paused');
+            } else {
+                playWelcomeVoice();
+            }
+        });
+        voiceReplayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playWelcomeVoice();
+        });
+
+        window.addEventListener('load', () => {
+            animateCounters();
+            setTimeout(playWelcomeVoice, 600);
+        });
+        function triggerOnFirstClick() {
+            if (!hasAutoPlayed) playWelcomeVoice();
+            window.removeEventListener('click', triggerOnFirstClick);
+            window.removeEventListener('touchstart', triggerOnFirstClick);
+        }
+        window.addEventListener('click', triggerOnFirstClick, { once: true });
+        window.addEventListener('touchstart', triggerOnFirstClick, { once: true });
+    </script>
+</body>
+</html>
